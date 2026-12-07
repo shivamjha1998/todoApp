@@ -1,4 +1,5 @@
 import { Todo } from "./App";
+import { useLanguage } from "./i18n/LanguageContext";
 import "./styles/Gameified.css";
 
 import Bird1 from "./assets/bird1.webp";
@@ -20,12 +21,14 @@ interface GamifiedViewProps {
 }
 
 export default function GamifiedView({ todos }: GamifiedViewProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="game-container">
       <div className="tree-container">
         <img
           src={TreeImage}
-          alt="Tree"
+          alt={t.treeAlt}
           className="tree"
           width={TREE_SIZE}
           height={TREE_SIZE}
@@ -40,7 +43,7 @@ export default function GamifiedView({ todos }: GamifiedViewProps) {
             <img
               key={todo.id}
               src={birdImage}
-              alt="Bird"
+              alt={t.birdAlt}
               className={`bird ${isCompleted ? "bird-static" : ""}`}
               width={BIRD_SIZE}
               height={BIRD_SIZE}

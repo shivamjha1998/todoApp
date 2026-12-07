@@ -1,3 +1,5 @@
+import { useLanguage } from "../i18n/LanguageContext";
+
 interface FilterHeaderProps {
   selectedFilter: "All" | "Done" | "Undone";
   onChangeFilter: (filter: "All" | "Done" | "Undone") => void;
@@ -7,9 +9,11 @@ export default function FilterHeader({
   selectedFilter,
   onChangeFilter,
 }: FilterHeaderProps) {
+  const { t } = useLanguage();
+
   return (
     <div className="header-container">
-      <h1 className="header">To-dos</h1>
+      <h1 className="header">{t.appTitle}</h1>
       <select
         value={selectedFilter}
         onChange={(e) =>
@@ -17,9 +21,9 @@ export default function FilterHeader({
         }
         className="filter-dropdown"
       >
-        <option value="All">All</option>
-        <option value="Done">Done</option>
-        <option value="Undone">Undone</option>
+        <option value="All">{t.filterAll}</option>
+        <option value="Done">{t.filterDone}</option>
+        <option value="Undone">{t.filterUndone}</option>
       </select>
     </div>
   );

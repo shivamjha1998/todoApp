@@ -588,3 +588,22 @@ body {
     background-size: 20px;
   }
 }
+
+.language-select {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 999;
+}
+
+@media (max-width: 768px) {
+  .language-select {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .app-card {
+    margin-top: 4rem;
+    max-height: calc(100vh - 5rem);
+  }
+}

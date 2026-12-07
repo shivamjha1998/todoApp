@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Todo } from "../App";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface TodoItemProps {
   todo: Todo;
@@ -17,6 +18,7 @@ export default function TodoItem({
   onDeleteTodo,
   showNotification,
 }: TodoItemProps) {
+  const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState<boolean>(false);
 
   function handleDelete() {
@@ -35,7 +37,7 @@ export default function TodoItem({
           onChange={(e) => {
             onToggleTodo(todo.id);
             if (e.target.checked && !todo.completed) {
-              showNotification(`Completed: ${todo.title}`, "completed");
+              showNotification(t.notifyCompleted(todo.title), "completed");
             }
           }}
         />
@@ -62,7 +64,7 @@ export default function TodoItem({
         ></button>
         {menuOpen && (
           <div className="dropdown-menu">
-            <button onClick={handleDelete}>Delete</button>
+            <button onClick={handleDelete}>{t.deleteButton}</button>
           </div>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface NewItemFormProps {
   onAddTodo: (title: string) => void;
@@ -12,12 +13,13 @@ export default function NewItemForm({
   onAddTodo,
   showNotification,
 }: NewItemFormProps) {
+  const { t } = useLanguage();
   const [newItem, setNewItem] = useState("");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!newItem.trim()) {
-      showNotification(`'text' is empty`, "deleted");
+      showNotification(t.notifyEmpty, "deleted");
       return;
     }
 
@@ -34,10 +36,10 @@ export default function NewItemForm({
             onChange={(e) => setNewItem(e.target.value)}
             type="text"
             id="item"
-            placeholder="Add your to-do…"
+            placeholder={t.inputPlaceholder}
           />
           <button className="btn inside-button" type="submit">
-            Add
+            {t.addButton}
           </button>
         </div>
       </div>

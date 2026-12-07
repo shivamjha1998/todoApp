@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import SimpleToDo from "./SimpleToDo";
+import LanguageSelector from "./components/LanguageSelector";
 import "./styles/styles.css";
 import { loadTodos, saveTodos } from "./storage";
+import { useLanguage } from "./i18n/LanguageContext";
 
 const GamifiedView = lazy(() => import("./GamifiedView"));
 
@@ -21,6 +23,7 @@ export interface Notification {
 }
 
 export default function App() {
+  const { t } = useLanguage();
   const [todos, setTodos] = useState<Todo[]>(loadTodos);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showGame, setShowGame] = useState<boolean>(false);
@@ -40,7 +43,7 @@ export default function App() {
       positionY: Math.random() * 60 + 20,
     };
     setTodos((prev) => [...prev, newTodo]);
-    showNotification(`Added: ${title}`, "added");
+    showNotification(t.notifyAdded(title), "added");
   }
 
   function toggleTodo(id: string) {
@@ -52,16 +55,14 @@ export default function App() {
   }
 
   function deleteTodo(id: string) {
-    const toDelete = todos.find((t) => t.id === id);
+    const toDelete = todos.find((todo) => todo.id === id);
     if (!toDelete) return;
 
-    const isConfirmed = window.confirm(
-      `Are you sure you want to delete: ${toDelete.title}?`
-    );
+    const isConfirmed = window.confirm(t.confirmDelete(toDelete.title));
     if (!isConfirmed) return;
 
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
-    showNotification(`Deleted: ${toDelete.title}`, "deleted");
+    showNotification(t.notifyDeleted(toDelete.title), "deleted");
   }
 
   function showNotification(
@@ -114,16 +115,19 @@ export default function App() {
           showNotification={showNotification}
         />
       </div>
+
+      <LanguageSelector />
+
       <div className="game-button">
         <button className="btn" onClick={() => setShowGame(!showGame)}>
-          {showGame ? "Hide Game" : "Show Game"}
+          {showGame ? t.hideGame : t.showGame}
         </button>
         {showGame && (
           <button
             onClick={handleMinimizeToggle}
             className="btn game-todo-button"
           >
-            {minimized ? "Show To-Do" : "Minimize To-Do"}
+            {minimized ? t.showTodo : t.minimizeTodo}
           </button>
         )}
       </div>
