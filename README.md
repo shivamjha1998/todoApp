@@ -1,111 +1,118 @@
-# Gamified To-Do App
+# ゲーミフィケーション To-Do アプリ
 
-**Online/Deployed App Link: [https://shivamjha1998.github.io/todoApp/](https://shivamjha1998.github.io/todoApp/)**
+**公開中のアプリ: [https://shivamjha1998.github.io/todoApp/](https://shivamjha1998.github.io/todoApp/)**
 
-This is a **React + Vite + TypeScript** to-do application with a **gamified** twist:
+**React + Vite + TypeScript** で作られた To-Do アプリに、**ゲーム要素**を加えたものです。
 
-- Each task is visualized by a **bird** perched on a virtual tree.
-- **Completing** a task causes the bird to rest (fade).
-- **Neglecting** a task might make the bird fly away.
+- 各タスクは、木にとまる**鳥**として表示されます。
+- タスクを**完了**すると、その鳥は休みます(薄く表示されます)。
+- タスクを**放置**すると、鳥が飛び去ってしまうかもしれません。
 
-To activate this **game mode**, click the button labeled **“Show Game.”** You’ll see a tree filled with birds representing each active to-do.
-
----
-
-## Overview
-
-Unlike a normal to-do list app, this one adds **visual cues and playful mechanics** to encourage task completion:
-
-1.  **Birds on a Tree**: Each new task spawns a bird at a random position.
-2.  **Completion Encouragement**: Checking a task off rests that bird.
-3.  **Potential Failure**: If you fail to complete the task, the bird flies away.
-
-This approach aims to **motivate** users through lively feedback and interactive visuals.
+この**ゲームモード**を有効にするには、「**Show Game**」ボタンをクリックしてください。未完了の To-Do を表す鳥たちがとまった木が表示されます。
 
 ---
 
-## Features
+## 概要
 
-1.  **Add / Create To-Do**
-    - Enter a title to immediately spawn a new task – and a new bird.
-2.  **Toggle Completion**
-    - Mark tasks done and see the bird rest.
-3.  **Delete To-Do**
-    - Remove tasks and free up space on the tree.
-4.  **Progress Bar**
-    - Quickly see how many tasks are completed vs. total tasks.
-5.  **Filters**
-    - Switch among **All**, **Done**, or **Undone** tasks.
-6.  **Notifications**
-    - Brief pop-up messages for adding, completing, or deleting tasks.
-7.  **Works Offline**
-    - Tasks are saved in your browser's local storage, so no server or internet connection is needed.
+通常の To-Do アプリとは違い、このアプリは**視覚的なフィードバックと遊び心のある仕組み**でタスクの完了を後押しします。
+
+1.  **木にとまる鳥**: 新しいタスクを追加すると、ランダムな位置に鳥が現れます。
+2.  **完了の後押し**: タスクにチェックを入れると、その鳥が休みます。
+3.  **失敗の可能性**: タスクを完了できなければ、鳥は飛び去ってしまいます。
+
+楽しいフィードバックとインタラクティブな見た目で、ユーザーの**やる気を引き出す**ことを目指しています。
 
 ---
 
-## Future Enhancements
+## 機能
 
-1.  **Garden / Plant Theme**
-    - Swap birds for **plants** that wither if tasks go undone.
-2.  **Day / Night Cycles & Seasons**
-    - Enhance visuals with changing backgrounds and time-of-day effects.
-3.  **NFT Integration**
-    - Since Nanameue is into NFTs, we can **mint** collectible skins (birds, plants, etc.) as **rewards** for completing tasks. This further motivates users and creates new business opportunities.
-4.  **Skins & Customization**
-    - Users could unlock special bird species, plant growth stages, or tree shapes by maintaining to-do streaks.
+1.  **To-Do の追加**
+    - タイトルを入力すると、すぐに新しいタスクと新しい鳥が生まれます。
+2.  **完了の切り替え**
+    - タスクを完了にすると、鳥が休みます。
+3.  **To-Do の削除**
+    - タスクを削除して、木の上のスペースを空けます。
+4.  **進捗バー**
+    - 完了したタスク数と全タスク数をひと目で確認できます。
+5.  **フィルター**
+    - **All**(すべて)、**Done**(完了)、**Undone**(未完了)を切り替えられます。
+6.  **通知**
+    - タスクの追加・完了・削除時に、短いポップアップメッセージを表示します。
+7.  **オフラインで動作**
+    - タスクはブラウザのローカルストレージに保存されるため、サーバーやインターネット接続は不要です。
 
 ---
 
-## Tech Stack
+## 今後の拡張案
+
+1.  **庭・植物テーマ**
+    - 鳥の代わりに、タスクを放置すると枯れてしまう**植物**を使う。
+2.  **昼夜のサイクルと季節**
+    - 背景や時間帯の変化で見た目を豊かにする。
+3.  **NFT との連携**
+    - Nanameue は NFT に力を入れているため、タスク完了の**報酬**としてコレクション性のあるスキン(鳥や植物など)を**ミント**できるようにする。ユーザーのモチベーションをさらに高め、新しいビジネスチャンスにもつながります。
+4.  **スキンとカスタマイズ**
+    - To-Do の継続記録に応じて、特別な鳥の種類、植物の成長段階、木の形などをアンロックできるようにする。
+
+---
+
+## 技術スタック
 
 - **React**
-- **Vite** (for fast bundling)
+- **Vite**(高速なバンドル)
 - **TypeScript**
-- **CSS** (basic styling and animations)
+- **CSS**(基本的なスタイルとアニメーション)
 
 ---
 
-## How to Run Locally
+## ローカルでの実行方法
 
-1.  **Clone the Repository**
+### 前提条件
+
+- **Node.js** 18 以上
+- **npm**(Node.js に同梱)または **yarn**
+
+### 手順
+
+1.  **リポジトリをクローンする**
 
     ```bash
-    git clone [https://github.com/shivamjha1998/todoApp](https://github.com/shivamjha1998/todoApp)
+    git clone https://github.com/shivamjha1998/todoApp.git
     cd todoApp
     ```
 
-2.  **Install Dependencies**
+2.  **依存パッケージをインストールする**
 
     ```bash
     npm install
-    # or
+    # または
     yarn install
     ```
 
-3.  **Start the Development Servers**
+3.  **開発サーバーを起動する**
 
     ```bash
     npm run dev
-    # or
+    # または
     yarn dev
     ```
 
-4.  **Open** http://localhost:5173 (or the port shown in your console) in your browser.
+4.  ブラウザで http://localhost:5173(またはターミナルに表示されたポート)を**開く**
 
-## Screenshots
+## スクリーンショット
 
-### Todo View
+### To-Do 画面
 
-![Todo View](./src/assets/screenshots/onlyTodo.jpg)
+![To-Do 画面](./src/assets/screenshots/onlyTodo.jpg)
 
-### Todo and Game View
+### To-Do とゲーム画面
 
-![Todo and Game View](./src/assets/screenshots/game&Todo.jpg)
+![To-Do とゲーム画面](./src/assets/screenshots/game&Todo.jpg)
 
-### Only Game Layout
+### ゲームのみの画面
 
-![Only Game Layout](./src/assets/screenshots/onlyGame.jpg)
+![ゲームのみの画面](./src/assets/screenshots/onlyGame.jpg)
 
-Enjoy your tasks with a playful approach! If you have any questions or suggestions, feel free to open an issue or submit a pull request.
+遊び心のあるアプローチでタスクを楽しんでください!ご質問やご提案があれば、お気軽に Issue を開くか、Pull Request を送ってください。
 
-_This project is not a standard to-do app. It is a gamified version designed to make completing tasks more fun and can potentially tie into future NFT-based rewards._
+_このプロジェクトは一般的な To-Do アプリではありません。タスクの完了をより楽しくするためのゲーミフィケーション版であり、将来的には NFT ベースの報酬と結びつく可能性があります。_
