@@ -38,6 +38,8 @@ This approach aims to **motivate** users through lively feedback and interactive
     - Switch among **All**, **Done**, or **Undone** tasks.
 6.  **Notifications**
     - Brief pop-up messages for adding, completing, or deleting tasks.
+7.  **Works Offline**
+    - Tasks are saved in your browser's local storage, so no server or internet connection is needed.
 
 ---
 

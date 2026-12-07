@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import SimpleToDo from "./SimpleToDo";
-import GamifiedView from "./GamifiedView";
 import "./styles/styles.css";
-import { api, validateUsername } from "./api";
+import { loadTodos, saveTodos } from "./storage";
+
+const GamifiedView = lazy(() => import("./GamifiedView"));
 
 export interface Todo {
   id: string;
@@ -20,97 +21,47 @@ export interface Notification {
 }
 
 export default function App() {
-  const [todos, setTodos] = useState<Todo[]>([]);
+  const [todos, setTodos] = useState<Todo[]>(loadTodos);
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [showGame, setShowGame] = useState<boolean>(false);
   const [minimized, setMinimized] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
-
-  const username = "shivam";
 
   useEffect(() => {
-    if (!validateUsername(username)) {
-      console.error("Invalid username");
-      return;
-    }
-    loadTodos(username);
-  }, [username]);
+    saveTodos(todos);
+  }, [todos]);
 
-  async function loadTodos(user: string) {
-    setLoading(true);
-    const response = await api.listTodos(user);
-    if (response.error) {
-      showNotification(response.error, "deleted");
-      return;
-    }
-    if (response.data) {
-      const mapped = response.data.map((apiTodo) => ({
-        id: apiTodo._id,
-        title: apiTodo.text,
-        completed: apiTodo.isDone,
-        birdIndex: Math.floor(Math.random() * 4),
-        positionX: Math.random() * 35 + 25,
-        positionY: Math.random() * 60 + 20,
-      }));
-      setTodos(mapped);
-      setLoading(false);
-    }
+  function addTodo(title: string) {
+    const newTodo: Todo = {
+      id: crypto.randomUUID(),
+      title,
+      completed: false,
+      birdIndex: Math.floor(Math.random() * 4),
+      positionX: Math.random() * 35 + 25,
+      positionY: Math.random() * 60 + 20,
+    };
+    setTodos((prev) => [...prev, newTodo]);
+    showNotification(`Added: ${title}`, "added");
   }
 
-  async function addTodo(title: string) {
-    const response = await api.createTodo(username, title);
-    if (response.error) {
-      showNotification(`Failed to create todo: ${response.error}`, "deleted");
-      return;
-    }
-    if (response.data) {
-      const newTodo: Todo = {
-        id: response.data._id,
-        title: response.data.text,
-        completed: response.data.isDone,
-        birdIndex: Math.floor(Math.random() * 4),
-        positionX: Math.random() * 35 + 25,
-        positionY: Math.random() * 60 + 20,
-      };
-      setTodos((prev) => [...prev, newTodo]);
-      showNotification(`Added: ${title}`, "added");
-    }
+  function toggleTodo(id: string) {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
   }
 
-  async function toggleTodo(id: string) {
-    const response = await api.toggleTodo(username, id);
-    if (response.error) {
-      showNotification(`Failed to toggle todo: ${response.error}`, "deleted");
-      return;
-    }
-    if (response.data) {
-      const updatedDone = response.data.isDone;
-      setTodos((prev) =>
-        prev.map((todo) =>
-          todo.id === response.data?._id
-            ? { ...todo, completed: updatedDone }
-            : todo
-        )
-      );
-    }
-  }
-
-  async function deleteTodo(id: string) {
+  function deleteTodo(id: string) {
     const toDelete = todos.find((t) => t.id === id);
-    if (toDelete) {
-      const isConfirmed = window.confirm(
-        `Are you sure you want to delete: ${toDelete.title}?`
-      );
-      if (!isConfirmed) return;
-    }
+    if (!toDelete) return;
 
-    const response = await api.deleteTodo(username, id);
-    if (response.error) {
-      showNotification(`Failed to delete todo: ${response.error}`, "deleted");
-      return;
-    }
+    const isConfirmed = window.confirm(
+      `Are you sure you want to delete: ${toDelete.title}?`
+    );
+    if (!isConfirmed) return;
+
     setTodos((prev) => prev.filter((todo) => todo.id !== id));
-    showNotification(`Deleted: ${toDelete?.title}`, "deleted");
+    showNotification(`Deleted: ${toDelete.title}`, "deleted");
   }
 
   function showNotification(
@@ -139,7 +90,9 @@ export default function App() {
     <div style={{ position: "relative", minHeight: "100vh" }}>
       {showGame && (
         <div className="app-game-container">
-          <GamifiedView todos={todos} />
+          <Suspense fallback={null}>
+            <GamifiedView todos={todos} />
+          </Suspense>
         </div>
       )}
 
@@ -159,7 +112,6 @@ export default function App() {
           onDeleteTodo={deleteTodo}
           notifications={notifications}
           showNotification={showNotification}
-          isLoading={loading}
         />
       </div>
       <div className="game-button">

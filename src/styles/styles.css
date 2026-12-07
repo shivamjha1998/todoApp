@@ -451,12 +451,6 @@ body {
   margin-left: 1rem;
 }
 
-.loading-text {
-  font-weight: lighter;
-  text-align: center;
-  padding: 1rem;
-}
-
 @media (max-width: 768px) {
   .app-card {
     padding: 1rem 1.5rem;

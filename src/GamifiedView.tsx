@@ -1,14 +1,19 @@
 import { Todo } from "./App";
 import "./styles/Gameified.css";
 
-import Bird1 from "./assets/bird1.svg";
-import Bird2 from "./assets/bird2.svg";
-import Bird3 from "./assets/bird3.svg";
-import Bird4 from "./assets/bird4.svg";
+import Bird1 from "./assets/bird1.webp";
+import Bird2 from "./assets/bird2.webp";
+import Bird3 from "./assets/bird3.webp";
+import Bird4 from "./assets/bird4.webp";
 
-import TreeSVG from "./assets/tree.svg";
+import TreeImage from "./assets/tree.webp";
 
 const BIRD_ASSETS = [Bird1, Bird2, Bird3, Bird4];
+
+// Intrinsic pixel sizes of the webp assets. Giving the browser these up front
+// reserves the right box before the image loads, so nothing shifts around.
+const TREE_SIZE = 1600;
+const BIRD_SIZE = 320;
 
 interface GamifiedViewProps {
   todos: Todo[];
@@ -18,7 +23,14 @@ export default function GamifiedView({ todos }: GamifiedViewProps) {
   return (
     <div className="game-container">
       <div className="tree-container">
-        <img src={TreeSVG} alt="Tree" className="tree" />
+        <img
+          src={TreeImage}
+          alt="Tree"
+          className="tree"
+          width={TREE_SIZE}
+          height={TREE_SIZE}
+          decoding="async"
+        />
 
         {todos.map((todo) => {
           const birdImage = BIRD_ASSETS[todo.birdIndex];
@@ -30,6 +42,9 @@ export default function GamifiedView({ todos }: GamifiedViewProps) {
               src={birdImage}
               alt="Bird"
               className={`bird ${isCompleted ? "bird-static" : ""}`}
+              width={BIRD_SIZE}
+              height={BIRD_SIZE}
+              decoding="async"
               style={
                 {
                   "--bird-left": `${todo.positionX}%`,

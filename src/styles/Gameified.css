@@ -98,6 +98,7 @@
   left: var(--bird-left);
   top: var(--bird-top);
   width: 9rem;
+  height: auto;
   opacity: var(--bird-opacity, 1);
   transition: opacity 0.5s;
   animation: wiggle 1.5s infinite ease-in-out;
